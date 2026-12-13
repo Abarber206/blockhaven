@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockhaven</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="underwater"></div>
+<div id="vignette"></div>
+<div id="hurt"></div>
+
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
+  <div id="debug"></div>
+  <div id="info">
+    <div id="compass"><div id="compass-strip"></div></div>
+    <div id="coords" class="sh"></div>
+  </div>
+  <div id="mode" class="sh"></div>
+  <div id="notifs"></div>
+  <div id="playerlist"></div>
+  <div id="chat"><div id="chat-log"></div><input id="chat-input" type="text" maxlength="256" autocomplete="off" spellcheck="false"></div>
+  <div id="itemname" class="sh"></div>
+  <div id="bottom">
+    <div id="bars">
+      <div class="bar-col"><div id="air-spacer" class="bar"></div><div id="hearts" class="bar"></div></div>
+      <div class="bar-col right"><div id="air" class="bar"></div><div id="food" class="bar"></div></div>
+    </div>
+    <div id="hotbar"></div>
+  </div>
+</div>
+
+<div id="inventory" class="overlay dim hidden"></div>
+<div id="screens"></div>
+
+<div id="loading">
+  <div class="title">Loading Blockhaven…</div>
+  <div id="load-bar"><div></div></div>
+  <div id="load-tip"></div>
+  <div id="load-error"></div>
+</div>
+
+<script>
+  // Surface module-loading problems (e.g. opened via file:// or offline CDN) instead of a blank screen.
+  window.addEventListener('error', (e) => {
+    const el = document.getElementById('load-error');
+    if (el && !window.__gameStarted) el.textContent = 'Error: ' + (e.message || 'failed to load scripts') + ' — serve this folder over http (python server.py) and make sure the three.js CDN is reachable.';
+  });
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

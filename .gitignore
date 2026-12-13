@@ -1,0 +1,5 @@
+# Worlds saved by server.py
+worlds/
+__pycache__/
+# Local tool settings
+.claude/
